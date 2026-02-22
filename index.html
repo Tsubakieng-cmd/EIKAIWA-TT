@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>20260110clock</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英会話タイムトライアル</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Helvetica Neue', 'Hiragino Sans', sans-serif; background: linear-gradient(135deg, #e8f0fe 0%, #f0e6f6 50%, #fef6e8 100%); color: #37352f; min-height: 100vh; }
+  .container { max-width: 600px; margin: 0 auto; padding: 32px 16px; }
+  h1 { font-size: 1.6em; font-weight: 700; margin-bottom: 8px; text-align: center; letter-spacing: 0.12em; }
+  .subtitle { text-align: center; color: #9a9a97; font-size: 0.9em; margin-bottom: 28px; letter-spacing: 0.08em; }
+  .setup { background: rgba(255,255,255,0.85); backdrop-filter: blur(8px); border-radius: 16px; padding: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 20px; }
+  .setup label { font-weight: 600; display: block; margin-bottom: 8px; }
+  .setup select { width: 100%; padding: 10px 12px; border: 1px solid #e0e0e0; border-radius: 10px; font-size: 1em; background: #f7f7f5; margin-bottom: 16px; }
+  .btn { display: block; width: 100%; padding: 14px; border: none; border-radius: 16px; font-size: 1.1em; font-weight: 600; cursor: pointer; transition: all 0.25s ease; }
+  .btn-primary { background: linear-gradient(135deg, #2eaadc, #7c6dd8); color: #fff; box-shadow: 0 4px 14px rgba(46,170,220,0.3); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(46,170,220,0.35); }
+  .btn-primary:disabled { background: #ccc; box-shadow: none; cursor: not-allowed; transform: none; }
+  .btn-mic { background: linear-gradient(135deg, #2eaadc, #7c6dd8); color: #fff; font-size: 1.2em; box-shadow: 0 4px 14px rgba(46,170,220,0.3); }
+  .btn-mic:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(46,170,220,0.35); }
+  .btn-mic.listening { animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{ box-shadow: 0 0 0 0 rgba(124,109,216,0.4); } 50%{ box-shadow: 0 0 0 14px rgba(124,109,216,0); } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeIn 0.4s ease-out; }
+  .timer-bar-wrap { width: 100%; height: 5px; background: #e8e8e6; border-radius: 3px; margin: 14px 0; overflow: hidden; }
+  .timer-bar { height: 100%; background: linear-gradient(90deg, #2eaadc, #9b59b6, #e87eaa); border-radius: 3px; width: 100%; transition: width linear; }
+  .btn-next { background: linear-gradient(135deg, #4daa57, #3db88c); color: #fff; margin-top: 14px; box-shadow: 0 4px 14px rgba(77,170,87,0.25); }
+  .btn-next:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(77,170,87,0.3); }
+  .btn-restart { background: #787774; color: #fff; margin-top: 12px; }
+  .card { background: rgba(255,255,255,0.88); backdrop-filter: blur(8px); border-radius: 16px; padding: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 16px; text-align: center; border-left: 4px solid #2eaadc; }
+  .progress { display: inline-block; font-size: 0.8em; color: #7c6dd8; background: rgba(124,109,216,0.1); padding: 4px 14px; border-radius: 20px; margin-bottom: 14px; font-weight: 600; letter-spacing: 0.04em; }
+  .japanese { font-size: 1.4em; font-weight: 700; margin: 18px 0; line-height: 1.8; }
+  .result-wrap { animation: fadeIn 0.4s ease-out; }
+  .result-status { font-size: 0.8em; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.04em; }
+  .result-status.good { color: #4daa57; }
+  .result-status.ok { color: #e8a135; }
+  .result-status.miss { color: #e06a6a; }
+  .your-answer { margin: 0 0 12px 0; padding: 14px 16px; border-radius: 12px; font-size: 1.05em; font-weight: 600; color: #555; text-align: left; }
+  .your-answer.good { background: rgba(77,170,87,0.08); border-left: 4px solid #4daa57; }
+  .your-answer.ok { background: rgba(232,161,53,0.08); border-left: 4px solid #e8a135; }
+  .your-answer.miss { background: rgba(224,106,106,0.08); border-left: 4px solid #e06a6a; }
+  .english-card { margin: 0 0 6px 0; padding: 16px; border-radius: 12px; background: rgba(46,170,220,0.06); border-left: 4px solid #2eaadc; text-align: left; }
+  .english-card .label-sm { font-size: 0.75em; color: #9a9a97; font-weight: 600; margin-bottom: 4px; letter-spacing: 0.04em; }
+  .english-card .en-text { font-size: 1.25em; font-weight: 700; color: #2eaadc; }
+  .btn-mic.listening { animation: pulse 1s infinite; }
+  .score-card { text-align: center; border-left: 4px solid #7c6dd8; }
+  .score-card .big { font-size: 3em; font-weight: 700; background: linear-gradient(135deg, #2eaadc, #7c6dd8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .score-card .label { color: #9a9a97; margin-top: 4px; }
+  .hidden { display: none; }
+  .info { font-size: 0.85em; color: #9a9a97; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎙️ 英会話タイムトライアル</h1>
+  <p class="subtitle">英語で言ってみよう！</p>
+
+  <!-- Setup -->
+  <div id="setupArea" class="setup">
+    <label for="themeSelect">テーマを選択</label>
+    <select id="themeSelect"></select>
+    <button class="btn btn-primary" id="startBtn" onclick="startQuiz()">スタート（10問）</button>
+  </div>
+
+  <!-- Quiz -->
+  <div id="quizArea" class="hidden">
+    <div class="card">
+      <div class="progress" id="progress"></div>
+      <div class="japanese" id="jpText"></div>
+      <div id="micArea">
+        <button class="btn btn-mic" id="micBtn" onclick="startListening()">🎤 英語で答える</button>
+      </div>
+      <div class="timer-bar-wrap hidden" id="timerBarWrap"><div class="timer-bar" id="timerBar"></div></div>
+      <div id="resultArea" class="hidden">
+        <div class="result-wrap">
+          <div class="result-status" id="resultStatus"></div>
+          <div class="your-answer" id="yourAnswer"></div>
+          <div class="english-card">
+            <div class="label-sm">正解</div>
+            <div class="en-text" id="enText"></div>
+          </div>
+          <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()">次の問題 →</button>
+        </div>
+      </div>
+    </div>
+    <p class="info">💡 マイクボタンを押してから英語を話してください</p>
+  </div>
+
+  <!-- Result -->
+  <div id="resultScreen" class="hidden">
+    <div class="card score-card">
+      <p style="font-size:1.2em;font-weight:600;margin-bottom:12px;">🎉 結果発表</p>
+      <div class="big" id="finalScore"></div>
+      <div class="label">正解率</div>
+      <div style="margin-top:16px;font-size:1.1em;" id="scoreDetail"></div>
+      <button class="btn btn-primary" style="margin-top:20px;" onclick="resetQuiz()">もう一度チャレンジ</button>
+    </div>
+    <div id="reviewList" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<script>
+const DATA = [
+{j:"ブラジルに行ったことがありません。",e:"I've never been to Brazil.",d:"1",t:"ブラジル"},
+{j:"ブラジルに来たきっかけは何ですか？",e:"What brought you to Brazil?",d:"1",t:"ブラジル"},
+{j:"「ブラジル人」を英語で言うと？",e:"Brazilian",d:"1",t:"ブラジル"},
+{j:"義理の兄はブラジル人です。",e:"My brother-in-law is Brazilian.",d:"1",t:"ブラジル"},
+{j:"これはブラジル音楽ですか？",e:"Is this Brazilian music?",d:"1",t:"ブラジル"},
+{j:"ブラジルのカーニバルはいつですか？",e:"When is Brazil's Carnival?",d:"1",t:"ブラジル"},
+{j:"ブラジルのカーニバルをぜひ体験してみたいです。",e:"I really want to experience Brazil's Carnival.",d:"1",t:"ブラジル"},
+{j:"気をつけて。",e:"Careful.",d:"11",t:"ブラジル"},
+{j:"気をつけて！床に何か落ちています。",e:"Careful! There's something on the floor.",d:"11",t:"ブラジル"},
+{j:"あのビー玉を拾っていただけますか？",e:"Would you pick up that marble?",d:"11",t:"ブラジル"},
+{j:"気をつけて！ここは滑りやすいですから。",e:"Careful! It's slippery here.",d:"11",t:"ブラジル"},
+{j:"わかりました。気をつけます。",e:"OK. I'll be careful.",d:"11",t:"ブラジル"},
+{j:"私の腕をつかんでください。",e:"Just hold my arm.",d:"11",t:"ブラジル"},
+{j:"気をつけて！ここに段差があります。",e:"Careful! There's a step here.",d:"11",t:"ブラジル"},
+{j:"暗いので、私の懐中電灯をつけますね。- ありがとう。段差が見えませんでした。",e:"It's dark, so I'll turn on my flashlight. - Thanks. I didn't see that step.",d:"11",t:"ブラジル"},
+{j:"今日、おとなしいですね。",e:"You're so quiet today.",d:"12",t:"ブラジル"},
+{j:"いろいろ、大丈夫ですか？- 私は平気ですよ。",e:"Is everything OK? - I'm fine.",d:"12",t:"ブラジル"},
+{j:"私はふだんからわりと無口です。でも、楽しんでいますよ。",e:"I'm usually pretty quiet. But I'm enjoying myself.",d:"12",t:"ブラジル"},
+{j:"パーティーを楽しんでいますよ。",e:"I'm enjoying the party.",d:"12",t:"ブラジル"},
+{j:"緊張しているように見えますが……。",e:"You look nervous...",d:"12",t:"ブラジル"},
+{j:"少し緊張しています。でも、もろもろ大丈夫です。",e:"I'm a little nervous. But everything's fine.",d:"12",t:"ブラジル"},
+{j:"それを聞いて安心しました。",e:"I'm glad to hear that.",d:"12",t:"ブラジル"},
+{j:"無理しないでくださいね。",e:"No pressure.",d:"12",t:"ブラジル"},
+{j:"無理して今、踊らなくてもいいですよ。",e:"There is no pressure to dance now.",d:"12",t:"ブラジル"},
+{j:"このカーニバルは最高です！",e:"This carnival is amazing!",d:"13",t:"ブラジル"},
+{j:"カーニバルに参加できて、とても嬉しいです。",e:"I'm so happy I could join the Carnival.",d:"13",t:"ブラジル"},
+{j:"ブラジルに来ることができて、とても嬉しいです。",e:"I'm so happy I could come to Brazil.",d:"13",t:"ブラジル"},
+{j:"これは一生に一度の経験です。",e:"This is a once-in-a-lifetime experience.",d:"13",t:"ブラジル"},
+{j:"雨が降らなくてよかったです。",e:"I'm glad it didn't rain.",d:"13",t:"ブラジル"},
+{j:"中止にならなくてよかったです。",e:"I'm glad it wasn't canceled.",d:"13",t:"ブラジル"},
+{j:"これほど多くのダンサーを見たのは初めてです！",e:"I've never seen this many dancers!",d:"13",t:"ブラジル"},
+{j:"こんな盛り上がりを見たのは初めてです！",e:"I've never seen this much energy!",d:"13",t:"ブラジル"},
+{j:"最高の気分です！",e:"It feels great!",d:"13",t:"ブラジル"},
+{j:"飲み物を取ってきましょう。",e:"Let's get a drink.",d:"2",t:"ブラジル"},
+{j:"軽食を取ってきましょう。",e:"Let's get a snack.",d:"2",t:"ブラジル"},
+{j:"外で休憩しましょう。",e:"Let's get some air.",d:"2",t:"ブラジル"},
+{j:"みんなと歓談しましょう。",e:"Let's mingle.",d:"2",t:"ブラジル"},
+{j:"スティーブに挨拶しましょう。",e:'Let\'s say "Hi" to Steve.',d:"2",t:"ブラジル"},
+{j:"ジェニーのお母さんに挨拶しましょう。",e:'Let\'s say "Hi" to Jenny\'s mom.',d:"2",t:"ブラジル"},
+{j:"はじめまして。私はスティーブの友達で、（自分の名前）です。",e:"Hi. I'm a friend of Steve's. I'm ~.",d:"2",t:"ブラジル"},
+{j:"はじめまして。私はスティーブのお母さんの友達で、（自分の名前）です。",e:"Hi. I'm a friend of Steve's mom. I'm ~.",d:"2",t:"ブラジル"},
+{j:"英語で「送別会」は？",e:"going-away party",d:"3",t:"ブラジル"},
+{j:"私の送別会に来てくれてありがとうございます！",e:"Thank you for coming to my going-away party!",d:"3",t:"ブラジル"},
+{j:"英語で「歓迎会」は？",e:"a party to welcome ○○",d:"3",t:"ブラジル"},
+{j:"今夜、新しい先生の歓迎会があります。",e:"There's a party to welcome the new teacher tonight.",d:"3",t:"ブラジル"},
+{j:"英語で「飲み会」は？",e:"go out for drinks",d:"3",t:"ブラジル"},
+{j:"今夜、同僚たちと飲み会に出かけます。",e:"I'm going out for drinks with some people from work tonight.",d:"3",t:"ブラジル"},
+{j:"英語で「ホームパーティ」は？",e:"a get-together at ○○'s house",d:"3",t:"ブラジル"},
+{j:"金曜日、ジェニーの家でホームパーティーがあります。",e:"There is a get-together at Jenny's house on Friday.",d:"3",t:"ブラジル"},
+{j:"先週末、スティーブの家でホームパーティーがありました。",e:"There was a get-together at Steve's house last weekend.",d:"3",t:"ブラジル"},
+{j:"英語で「仮面舞踏会」は？",e:"masquerade party",d:"3",t:"ブラジル"},
+{j:"仮面舞踏会へようこそ！",e:"Welcome to the masquerade party!",d:"3",t:"ブラジル"},
+{j:"この仮面舞踏会にご招待いただき、ありがとうございます。",e:"Thank you for inviting me to this masquerade party.",d:"3",t:"ブラジル"},
+{j:"（これは）初めてなんです！",e:"This is a first for me!",d:"3",t:"ブラジル"},
+{j:"私たちのチームへようこそ！",e:"Welcome to our team!",d:"6",t:"ブラジル"},
+{j:"私をチームに入れてくれてありがとう。",e:"Thanks for having me on the team.",d:"6",t:"ブラジル"},
+{j:"頑張ってください。",e:"Just do your best.",d:"6",t:"ブラジル"},
+{j:"私は一生懸命頑張ります。",e:"I'll do my very best.",d:"6",t:"ブラジル"},
+{j:"申し出てくれてありがとう。",e:"Thanks for volunteering.",d:"6",t:"ブラジル"},
+{j:"誰か、飾り付けを手伝うと申し出ましたか？　‐ 今朝、ジェニーさんが手を挙げてくれました。",e:"Did anyone volunteer to decorate? - This morning Jenny volunteered.",d:"6",t:"ブラジル"},
+{j:"ほかには誰も手を挙げてくれませんでした。",e:"No one else volunteered.",d:"6",t:"ブラジル"},
+{j:"お役に立ててうれしいです。",e:"I'm happy to help.",d:"6",t:"ブラジル"},
+{j:"今までサンバを踊ってみたことがありますか？",e:"Have you ever tried the samba before?",d:"7",t:"ブラジル"},
+{j:"以前お祭りでサンバを踊ってみたことがあります。",e:"I've tried the samba at a festival before.",d:"7",t:"ブラジル"},
+{j:"私はサンバをきちんと習ったことは一度もありません。",e:"I've never learned to dance the samba formally.",d:"7",t:"ブラジル"},
+{j:"いつか本格的にサンバを習いたいです。",e:"Someday, I'd like to learn to dance the samba formally.",d:"7",t:"ブラジル"},
+{j:"ポルトガル語をきちんと習ったことがありません。",e:"I've never learned Portuguese formally.",d:"7",t:"ブラジル"},
+{j:"独学しただけです。",e:"I just studied on my own.",d:"7",t:"ブラジル"},
+{j:"私の服装はフォーマルすぎますか？",e:"Am I dressed too formally?",d:"7",t:"ブラジル"},
+{j:"実際にお会いできてうれしいです。",e:"It's nice to formally meet you.",d:"7",t:"ブラジル"},
+{j:"みんなに自己紹介していただけますか？",e:"Would you introduce yourself to everyone?",d:"8",t:"ブラジル"},
+{j:"みなさん、初めまして。",e:"Hi, everyone.",d:"8",t:"ブラジル"},
+{j:"みなさん、私の声が聞こえますか？",e:"Can everyone hear me?",d:"8",t:"ブラジル"},
+{j:"私は○○です。～と呼んでください。",e:"I'm ○○. Just call me ~.",d:"8",t:"ブラジル"},
+{j:"日本で暮らし、仕事をしています。",e:"I live and work in Japan.",d:"8",t:"ブラジル"},
+{j:"ブラジルのみなさんと一緒に働けることをとても楽しみにしています。",e:"I'm really excited to work with everyone in Brazil.",d:"8",t:"ブラジル"},
+{j:"全員の名前を覚えられるといいんですが。",e:"I hope I can remember everyone's names.",d:"8",t:"ブラジル"},
+{j:"サンバのステップを覚えられるといいんですが。",e:"I hope I can remember the samba steps.",d:"8",t:"ブラジル"},
+{j:"見せていただけますか？",e:"Would you show me?",d:"8",t:"ブラジル"},
+{j:"こんな感じで踊ればいいですか？",e:"Should we dance like this?",d:"8",t:"ブラジル"},
+{j:"今週、マチュピチュへ行きます。",e:"This week, I'm going to Machu Picchu.",d:"1",t:"ペルー"},
+{j:"まず飛行機でクスコという町へ行きます。",e:"First, I'm flying to a city called Cusco.",d:"1",t:"ペルー"},
+{j:"そして、バスでマチュピチュへ向かいます。",e:"And then, I'm taking a bus to Machu Picchu.",d:"1",t:"ペルー"},
+{j:"ペルーのお茶を飲みましょう。",e:"Let's have some Peruvian tea.",d:"1",t:"ペルー"},
+{j:"スペイン語で「乾杯」は「サルー」です。",e:'"Cheers" in Spanish is "Salud."',d:"1",t:"ペルー"},
+{j:"「サルー」は「健康」を意味します。",e:'"Salud" means "health".',d:"1",t:"ペルー"},
+{j:"アマゾン熱帯雨林の一部はペルーにあります。",e:"Part of the Amazon rainforest is in Peru.",d:"1",t:"ペルー"},
+{j:"このペルーの薬はアマゾン熱帯雨林の植物から作られています。",e:"This Peruvian medicine is made from plants from the Amazon rainforest.",d:"1",t:"ペルー"},
+{j:"相手の体調を尋ねる表現は？　How are you? 以外で答えてみましょう。",e:"How do you feel?",d:"2",t:"ペルー"},
+{j:"調子はとてもいいですよ。",e:"I feel great.",d:"2",t:"ペルー"},
+{j:"ちょっと車酔いしています。",e:"I feel a little carsick.",d:"2",t:"ペルー"},
+{j:"船酔いしていますか？",e:"Do you feel seasick?",d:"2",t:"ペルー"},
+{j:"今は平気です。",e:"I feel fine now.",d:"2",t:"ペルー"},
+{j:"すごく気分がすっきりしました！",e:"I feel so refreshed!",d:"2",t:"ペルー"},
+{j:"よく腰が張ってしまいます。",e:"My (lower) back gets stiff often.",d:"2",t:"ペルー"},
+{j:"肩が凝ってしまいました。",e:"My neck and shoulders got stiff.",d:"2",t:"ペルー"},
+{j:"マチュピチュを歩き回って、足が棒になってしまいました。",e:"I walked around Machu Picchu, and my legs got SO stiff.",d:"2",t:"ペルー"},
+{j:"いつもはどんな運動をしていますか？",e:"What kind of exercise do you usually do?",d:"3",t:"ペルー"},
+{j:"ときどき、テニスをします。",e:"Sometimes I play tennis.",d:"3",t:"ペルー"},
+{j:"いつも夕食後に散歩をします。",e:"I usually take a walk after dinner.",d:"3",t:"ペルー"},
+{j:"必ず階段を使います。",e:"I always take the stairs.",d:"3",t:"ペルー"},
+{j:"それ食べるのをやめて。体によくないですよ！",e:"Stop eating that. It's not good for you!",d:"3",t:"ペルー"},
+{j:"このムニャ茶は体にいいそうです。",e:"I heard this Muna tea is good for you.",d:"3",t:"ペルー"},
+{j:"この果物は消化にいいです。",e:"This fruit is good for digestion.",d:"3",t:"ペルー"},
+{j:"このお茶は血行をよくします。",e:"This tea is good for circulation.",d:"3",t:"ペルー"},
+{j:"このハーブは炎症を抑える効果がありますか？",e:"Is this herb good for inflammation?",d:"3",t:"ペルー"},
+{j:"まだ痛いですか？",e:"Does it still hurt?",d:"6",t:"ペルー"},
+{j:"まだ痛いです。",e:"It still hurts.",d:"6",t:"ペルー"},
+{j:"もう痛くはありません。",e:"It doesn't hurt anymore.",d:"6",t:"ペルー"},
+{j:"どれくらい痛みますか？",e:"How much does it hurt?",d:"6",t:"ペルー"},
+{j:"歩くと少し痛いです。",e:"It hurts a little when I walk.",d:"6",t:"ペルー"},
+{j:"どうして膝をけがしたのですか？",e:"How did you hurt your knee?",d:"6",t:"ペルー"},
+{j:"階段で転んだ時に膝を痛めました。",e:"I hurt my knee when I fell down the stairs.",d:"6",t:"ペルー"},
+{j:"昨日ぎっくり腰になりました。",e:"I hurt my back yesterday.",d:"6",t:"ペルー"},
+{j:"どのような痛みですか？",e:"What kind of pain is it?",d:"6",t:"ペルー"},
+{j:"鋭い痛みです。",e:"It's a sharp pain.",d:"6",t:"ペルー"},
+{j:"薬を飲みました。",e:"I took some medicine.",d:"7",t:"ペルー"},
+{j:"少し楽になりました。",e:"I feel a little better.",d:"7",t:"ペルー"},
+{j:"この薬は頭痛用です。",e:"This medicine is for headaches.",d:"7",t:"ペルー"},
+{j:"この薬は腹痛用ですか？",e:"Is this medicine for stomachaches?",d:"7",t:"ペルー"},
+{j:"この薬は痛みを和らげますか？",e:"Does this medicine relieve pain?",d:"7",t:"ペルー"},
+{j:"この塗り薬で痛みが和らぎます。",e:"This lotion relieves pain.",d:"7",t:"ペルー"},
+{j:"あなたの膝にこの塗り薬を塗っても大丈夫ですか？",e:"Is it OK if I put some lotion on your knee?",d:"7",t:"ペルー"},
+{j:"ここにも塗り薬を塗ってくれますか？",e:"Would you put some lotion here too?",d:"7",t:"ペルー"},
+{j:"湿布を肩に貼ってくれますか？",e:"Would you put the pain patch on my shoulder?",d:"7",t:"ペルー"},
+{j:"マチュピチュに飛行機で行きました。",e:"I flew to Machu Picchu.",d:"8",t:"ペルー"},
+{j:"それで足がすごくむくみました。",e:"And my feet are so swollen.",d:"8",t:"ペルー"},
+{j:"足がむくんでいますか？",e:"Are your feet swollen?",d:"8",t:"ペルー"},
+{j:"肘が少し腫れています。",e:"My elbow is a little swollen.",d:"8",t:"ペルー"},
+{j:"よくなってきていますけどね。",e:"It's getting better, though.",d:"8",t:"ペルー"},
+{j:"今日、私の顔は少しむくんでいます。",e:"Today, my face is a little swollen.",d:"8",t:"ペルー"},
+{j:"まだ膝が腫れていますか？",e:"Is your knee still swollen?",d:"8",t:"ペルー"},
+{j:"まだ右膝が腫れています。",e:"My right knee is still swollen.",d:"8",t:"ペルー"},
+{j:"腫れには、このスプレーを使ってください。",e:"For the swelling, use this spray.",d:"8",t:"ペルー"},
+{j:"腫れはひどくなってきていますか？",e:"Is the swelling getting worse?",d:"8",t:"ペルー"},
+{j:"腫れがひどくなったら、お電話ください。",e:"If the swelling gets worse, call me.",d:"8",t:"ペルー"},
+{j:"深呼吸をしてください。",e:"Just take a deep breath.",d:"11",t:"ペルー"},
+{j:"鼻から息を吸って。",e:"Inhale through your nose.",d:"11",t:"ペルー"},
+{j:"少し息を止めて。",e:"Hold your breath a little.",d:"11",t:"ペルー"},
+{j:"口から息を吐いて。",e:"Exhale through your mouth.",d:"11",t:"ペルー"},
+{j:"ゆっくり呼吸することは、ストレスに効果的です。",e:"Breathing slowly is good for stress.",d:"11",t:"ペルー"},
+{j:"気楽にいきましょう。",e:"Let's take it easy.",d:"11",t:"ペルー"},
+{j:"ゆっくりやりましょう。",e:"Let's take it slow.",d:"11",t:"ペルー"},
+{j:"一歩ずつ進んでいきましょう。",e:"Let's take it step by step.",d:"11",t:"ペルー"},
+{j:"トイレ休憩しましょう。",e:"Let's take a bio break.",d:"11",t:"ペルー"},
+{j:"携帯電話の電源を切りましたか？",e:"Did you turn off your phone?",d:"12",t:"ペルー"},
+{j:"まだです。これからします。",e:"Not yet. I will now.",d:"12",t:"ペルー"},
+{j:"デジタルデトックスをしましょう。",e:"Let's do a digital detox.",d:"12",t:"ペルー"},
+{j:"わかりました。電源を切りました。",e:"OK. I turned off my phone.",d:"12",t:"ペルー"},
+{j:"森林浴をご存じですか？",e:"Are you familiar with forest bathing?",d:"12",t:"ペルー"},
+{j:"森林浴は世界中で人気になってきています。",e:"Forest bathing is becoming popular around the world.",d:"12",t:"ペルー"},
+{j:"この森は森林浴にぴったりですね。",e:"This forest is perfect for forest bathing.",d:"12",t:"ペルー"},
+{j:"森の音に集中しましょう。",e:"Let's focus on the sounds of the forest.",d:"12",t:"ペルー"},
+{j:"森と一体になりましょう。",e:"Let's connect with the forest.",d:"12",t:"ペルー"},
+{j:"これはすごい！アマゾンで森林浴をしています！",e:"This is amazing! I'm forest bathing in the Amazon!",d:"12",t:"ペルー"},
+{j:"ふだんストレスにどう対処していますか？",e:"What do you usually do for stress?",d:"13",t:"ペルー"},
+{j:"ストレス解消のために、ストレッチをして、深呼吸をします。",e:"For stress, I stretch and take deep breaths.",d:"13",t:"ペルー"},
+{j:"ストレス解消のために、ときどきやけ食いをします。",e:"For stress, sometimes I pig out.",d:"13",t:"ペルー"},
+{j:"それが体によくないことはわかっていますけど。",e:"I know it's not good for me, though.",d:"13",t:"ペルー"},
+{j:"ふだんリラックスするために何をしますか？",e:"What do you usually do for relaxation?",d:"13",t:"ペルー"},
+{j:"リラックスするために長い散歩をします。",e:"For relaxation, I take long walks.",d:"13",t:"ペルー"},
+{j:"リラックスするために長風呂をします。",e:"For relaxation, I take a long bath.",d:"13",t:"ペルー"},
+{j:"ふだん娯楽に何をしますか？",e:"What do you usually do for fun?",d:"13",t:"ペルー"},
+{j:"友人や家族と過ごします。",e:"I spend time with friends or family.",d:"13",t:"ペルー"},
+{j:"最近はテレビゲームにハマっています。",e:"Recently, I'm into video games.",d:"13",t:"ペルー"}
+];
+
+let questions = [], current = 0, scores = [], recognition;
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+window.onload = () => {
+  const themes = [...new Set(DATA.map(d => d.t))];
+  const sel = document.getElementById('themeSelect');
+  sel.innerHTML = '<option value="all">すべて（ランダム10問）</option>' + themes.map(t => `<option value="${t}">${t}（ランダム10問）</option>`).join('');
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.lang = 'en-US'; recognition.interimResults = false; recognition.maxAlternatives = 3;
+    recognition.onresult = handleResult;
+    recognition.onerror = e => { document.getElementById('micBtn').classList.remove('listening'); if(e.error==='no-speech') showResult('（音声が検出されませんでした）'); };
+    recognition.onend = () => document.getElementById('micBtn').classList.remove('listening');
+  } else { document.getElementById('startBtn').textContent = '⚠️ このブラウザは音声認識非対応です（Chromeを使ってください）'; document.getElementById('startBtn').disabled = true; }
+};
+
+function shuffle(a) { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function speak(text, lang, rate=1) {
+  return new Promise(resolve => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.rate = rate; u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+  });
+}
+
+function cleanForSpeech(text) {
+  return text
+    .replace(/[～~]/g, '')
+    .replace(/○○/g, '')
+    .replace(/[「」]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function normalize(s) { return s.toLowerCase().replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim(); }
+
+function similarity(a, b) {
+  const wa = normalize(a).split(' '), wb = normalize(b).split(' ');
+  if(!wa.length||!wb.length) return 0;
+  let match = 0;
+  wb.forEach(w => { if(wa.includes(w)) match++; });
+  return match / Math.max(wa.length, wb.length);
+}
+
+function startQuiz() {
+  const theme = document.getElementById('themeSelect').value;
+  let pool = theme === 'all' ? [...DATA] : DATA.filter(d => d.t === theme);
+  questions = shuffle(pool).slice(0, 10);
+  current = 0; scores = [];
+  document.getElementById('setupArea').classList.add('hidden');
+  document.getElementById('quizArea').classList.remove('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  showQuestion();
+}
+
+function applyFadeIn() {
+  const card = document.querySelector('#quizArea .card');
+  card.classList.remove('fade-in');
+  void card.offsetWidth;
+  card.classList.add('fade-in');
+}
+const TIMER_SEC = 8;
+let timerInterval = null;
+function showQuestion() {
+  const q = questions[current];
+  document.getElementById('progress').textContent = `第 ${current+1} 問 / ${questions.length}（Day ${q.d}）`;
+  document.getElementById('jpText').textContent = q.j;
+  document.getElementById('resultArea').classList.add('hidden');
+  document.getElementById('micArea').classList.remove('hidden');
+  document.getElementById('micBtn').disabled = false;
+  document.getElementById('micBtn').classList.remove('listening');
+  document.getElementById('timerBarWrap').classList.add('hidden');
+  document.getElementById('timerBar').style.width = '100%';
+  applyFadeIn();
+}
+
+function startListening() {
+  document.getElementById('micBtn').classList.add('listening');
+  document.getElementById('micBtn').disabled = true;
+  const wrap = document.getElementById('timerBarWrap');
+  const bar = document.getElementById('timerBar');
+  wrap.classList.remove('hidden');
+  bar.style.transition = 'none'; bar.style.width = '100%';
+  requestAnimationFrame(() => { requestAnimationFrame(() => {
+    bar.style.transition = `width ${TIMER_SEC}s linear`; bar.style.width = '0%';
+  }); });
+  clearInterval(timerInterval);
+  timerInterval = setTimeout(() => {
+    if(!document.getElementById('resultArea').classList.contains('hidden')) return;
+    try { recognition.stop(); } catch(e){}
+    showResult('（時間切れ）');
+  }, TIMER_SEC * 1000);
+  recognition.start();
+}
+
+function handleResult(e) {
+  const results = Array.from(e.results[0]).map(r => r.transcript);
+  let bestScore = 0, bestText = results[0];
+  const correct = questions[current].e;
+  results.forEach(t => { const s = similarity(t, correct); if(s > bestScore){bestScore=s; bestText=t;} });
+  showResult(bestText);
+}
+
+async function showResult(userText) {
+  clearTimeout(timerInterval);
+  document.getElementById('timerBarWrap').classList.add('hidden');
+  const q = questions[current];
+  const score = similarity(userText, q.e);
+  if(score >= 0.8) { scores.push(1); }
+  else if(score >= 0.5) { scores.push(0.5); }
+  else { scores.push(0); }
+  const yourEl = document.getElementById('yourAnswer');
+  yourEl.textContent = '🗣️ ' + userText;
+  yourEl.className = 'your-answer ' + (score >= 0.8 ? 'good' : score >= 0.5 ? 'ok' : 'miss');
+  const statusEl = document.getElementById('resultStatus');
+  if (score >= 0.8) { statusEl.textContent = '⭕ Great!'; statusEl.className = 'result-status good'; }
+  else if (score >= 0.5) { statusEl.textContent = '🔺 Almost!'; statusEl.className = 'result-status ok'; }
+  else { statusEl.textContent = '❌ Try again next time!'; statusEl.className = 'result-status miss'; }
+  document.getElementById('enText').textContent = q.e;
+  document.getElementById('micArea').classList.add('hidden');
+  document.getElementById('resultArea').classList.remove('hidden');
+  // re-trigger fade-in on result
+  const rw = document.querySelector('.result-wrap');
+  rw.classList.remove('result-wrap'); void rw.offsetWidth; rw.classList.add('result-wrap');
+  if(current >= questions.length - 1) document.getElementById('nextBtn').textContent = '結果を見る 🎉';
+  else document.getElementById('nextBtn').textContent = '次の問題 →';
+  await speak(cleanForSpeech(q.e), 'en-US', 0.9);
+}
+
+function nextQuestion() {
+  current++;
+  if(current >= questions.length) { showFinalResult(); return; }
+  showQuestion();
+}
+
+function showFinalResult() {
+  document.getElementById('quizArea').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+  const total = scores.reduce((a,b)=>a+b, 0);
+  const pct = Math.round(total / questions.length * 100);
+  document.getElementById('finalScore').textContent = pct + '%';
+  document.getElementById('scoreDetail').textContent = `${total} / ${questions.length} 問正解`;
+  let html = '';
+  questions.forEach((q, i) => {
+    const icon = scores[i]>=1?'⭕':scores[i]>=0.5?'🔺':'❌';
+    html += `<div class="card" style="text-align:left;padding:16px;margin-bottom:8px;"><span>${icon}</span> <strong>${q.j}</strong><br><span style="color:#2eaadc;">${q.e}</span></div>`;
+  });
+  document.getElementById('reviewList').innerHTML = html;
+}
+
+function resetQuiz() {
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('setupArea').classList.remove('hidden');
+  document.getElementById('nextBtn').textContent = '次の問題 →';
+}
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
